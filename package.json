@@ -1,0 +1,20 @@
+{
+  "name": "ultron-desktop",
+  "productName": "Ultron AI",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Windows desktop assistant and project workspace",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "smoke": "electron . --smoke",
+    "pack": "node scripts/pack.js"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "three": "0.180.0",
+    "lucide": "0.544.0",
+    "prettier": "3.6.2"
+  }
+}

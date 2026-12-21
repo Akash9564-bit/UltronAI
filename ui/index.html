@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Ultron AI</title>
+    <link rel="stylesheet" href="app.css" />
+    <script defer src="../node_modules/lucide/dist/umd/lucide.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 42">
+          <path
+            d="M4 5 12 9V25L21 31 30 25V9L38 5V29L21 40 4 29Z"
+            fill="currentColor"
+          />
+          <path d="M17 2 21 5 25 2V22L21 25 17 22Z" fill="#edfaff" /></svg
+        >ULTRON
+      </div>
+      <nav id="nav"></nav>
+      <div class="right">
+        <button id="settings" title="Settings">
+          <i data-lucide="settings-2"></i></button
+        ><button id="mini" title="Compact mode">
+          <i data-lucide="picture-in-picture-2"></i>
+        </button>
+        <span class="divider"></span
+        ><button id="min" title="Minimize"><i data-lucide="minus"></i></button
+        ><button id="max" title="Maximize"><i data-lucide="square"></i></button
+        ><button id="close" title="Close"><i data-lucide="x"></i></button>
+      </div>
+    </header>
+    <main>
+      <section id="console">
+        <div id="scene">
+          <canvas id="hud"></canvas>
+          <div id="robot"></div>
+        </div>
+        <aside id="system">
+          <h4><i data-lucide="activity"></i>System vitals</h4>
+          <div id="gauges"></div>
+          <div id="clock"><i data-lucide="clock-3"></i><span></span></div>
+        </aside>
+        <aside id="quick">
+          <h4><i data-lucide="zap"></i>Quick actions</h4>
+          <div id="actions"></div>
+        </aside>
+        <div id="hero">
+          <div id="state"><span></span><b>System ready</b></div>
+          <h1>How can I help?</h1>
+        </div>
+        <div id="chat" hidden>
+          <div class="chatbar">
+            <h3><i data-lucide="messages-square"></i>Conversation</h3>
+            <div>
+              <button id="history" title="Show saved conversations">
+                <i data-lucide="history"></i>History</button
+              ><button id="fresh" title="Start new conversation">
+                <i data-lucide="square-pen"></i>New chat</button
+              ><button id="home" title="Return to console">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+          </div>
+          <div id="messages"></div>
+        </div>
+        <div id="compose">
+          <div id="attachment" hidden>
+            <img alt="Attached screen" /><span>Screen attached</span
+            ><button title="Remove" id="remove"><i data-lucide="x"></i></button>
+          </div>
+          <div id="progress" hidden></div>
+          <form id="entry">
+            <button type="button" id="capture" title="Attach primary screen">
+              <i data-lucide="scan-line"></i>
+            </button>
+            <textarea
+              id="input"
+              placeholder="Ask Ultron anything..."
+              aria-label="Message Ultron"
+              rows="1"
+              maxlength="20000"
+            ></textarea>
+            <canvas id="wave" width="160" height="64"></canvas>
+            <button type="button" id="mic" title="Voice input">
+              <i data-lucide="mic"></i>
+            </button>
+            <button type="submit" id="send" title="Send">
+              <i data-lucide="arrow-up"></i>
+            </button>
+          </form>
+          <div id="options">
+            <button id="model">
+              <i data-lucide="box"></i><span></span
+              ><i data-lucide="chevron-down"></i>
+            </button>
+            <button id="speaker">
+              <i data-lucide="volume-x"></i><span>Voice off</span>
+            </button>
+            <button id="recent"><i data-lucide="history"></i>History</button>
+          </div>
+        </div>
+      </section>
+      <section id="page" hidden></section>
+    </main>
+    <footer>
+      <span><i class="dot"></i> <b id="connection">Local mode</b></span>
+      <div class="line"></div>
+      <span id="projectName"></span>
+      <div class="line"></div>
+      <span id="hotkey"></span>
+    </footer>
+    <div id="toast" hidden></div>
+    <dialog id="modal"><div id="modalContent"></div></dialog>
+    <dialog id="approval">
+      <h2>Review action</h2>
+      <pre></pre>
+      <div class="buttons">
+        <button id="deny">Decline</button
+        ><button class="primary" id="allow">Approve once</button>
+      </div>
+    </dialog>
+  </body>
+</html>
